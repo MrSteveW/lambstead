@@ -1,0 +1,5 @@
+{
+  "name": "lambstead",
+  "private": true,
+  "workspaces": ["apps/*", "infra"]
+}
