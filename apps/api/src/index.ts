@@ -1,12 +1,26 @@
 import { Hono } from 'hono'
 import { handle } from 'hono/aws-lambda'
 import { GetCommand } from '@aws-sdk/lib-dynamodb'
+import { ScanCommand } from '@aws-sdk/lib-dynamodb'
 import { docClient } from './db'
 
 export const app = new Hono()
 
+import { cors } from 'hono/cors'
+
+app.use('/*', cors({
+  origin: 'http://localhost:5173',
+}))
+
 app.get('/', (c) => {
   return c.text('Hello Hono!')
+})
+
+app.get('/users', async (c) => {
+  const result = await docClient.send(
+    new ScanCommand({ TableName: 'lambstead-dev-users' })
+  )
+  return c.json(result.Items ?? [])
 })
 
 app.get('/users/:id', async (c) => {

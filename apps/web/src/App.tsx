@@ -5,7 +5,7 @@ export default function App() {
     <div>
        <nav>
         <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
+        <Link to="/users">Users</Link>
       </nav>
 
       <main>

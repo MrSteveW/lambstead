@@ -18,7 +18,9 @@
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1093.0",
     "@aws-sdk/lib-dynamodb": "^3.1093.0",
+    "@hono/valibot-validator": "^0.6.1",
     "dotenv": "^17.4.2",
-    "hono": "^4.12.31"
+    "hono": "^4.12.31",
+    "valibot": "^1.4.2"
   }
 }
