@@ -6,7 +6,7 @@ interface User {
   email: string
 }
 
-export default function Users() {
+export default function Admin() {
   const users = useLoaderData() as User[]
 
   return (
