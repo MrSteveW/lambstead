@@ -1,21 +1,12 @@
-import { useLoaderData } from 'react-router'
-
-interface User {
-  userId: string
-  name: string
-  email: string
-}
+import { Form } from 'react-router'
 
 export default function Admin() {
-  const users = useLoaderData() as User[]
-
-  return (
-    <ul>
-      {users.map((user) => (
-        <li key={user.userId}>
-          {user.name} — {user.email}
-        </li>
-      ))}
-    </ul>
-  )
+    return(
+        <div>
+            <div>Welcome to admin-only</div>
+            <Form method="post">
+                <button type="submit">Log out</button>
+            </Form>
+        </div>
+    )
 }
